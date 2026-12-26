@@ -1,0 +1,4 @@
+The cat saw THE dog, and the dog saw the cat.
+Don't stop: abc123def is   not 2026 words!
+
+it's the END. end

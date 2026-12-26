@@ -1,0 +1,16 @@
+abc 1
+and 1
+cat 2
+def 1
+dog 2
+don 1
+end 2
+is 1
+it 1
+not 1
+s 1
+saw 2
+stop 1
+t 1
+the 5
+words 1

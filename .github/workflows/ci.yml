@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  markdown:
+    name: Markdown lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DavidAnson/markdownlint-cli2-action@v25
+        with:
+          globs: "**/*.md"
+
+  test-data:
+    name: Verify expected test output
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Recount tests/small.txt with coreutils and compare
+        run: |
+          tr -cs 'A-Za-z' '\n' < tests/small.txt \
+            | tr 'A-Z' 'a-z' \
+            | grep -v '^$' \
+            | LC_ALL=C sort \
+            | uniq -c \
+            | awk '{print $2" "$1}' \
+            | diff - tests/small_expected.txt

@@ -13,3 +13,15 @@ endif()
 
 add_executable(wordcount_serial serial/main.cpp)
 target_compile_options(wordcount_serial PRIVATE -Wall -Wextra -Wpedantic)
+
+enable_testing()
+
+add_test(
+  NAME serial_small
+  COMMAND ${CMAKE_COMMAND}
+    -DPROGRAM=$<TARGET_FILE:wordcount_serial>
+    -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/tests/small.txt
+    -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/tests/small_expected.txt
+    -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_test.cmake
+)
+

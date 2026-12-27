@@ -12,3 +12,14 @@ Word frequency counting over one large text, implemented four ways and benchmark
 4. PySpark on a Spark cluster reading from HDFS
 
 All four must produce identical results.
+
+## Progress
+
+| Step | Implementation | Status |
+| --- | --- | --- |
+| 1 | [Sequential C++ baseline](serial/README.md) | done |
+| 2 | C++ with OpenMP | next |
+| 3 | C++ with MPI | planned |
+| 4 | HDFS and YARN cluster | planned |
+| 5 | Hadoop MapReduce | planned |
+| 6 | PySpark | planned |

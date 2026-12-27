@@ -43,3 +43,15 @@ jobs:
             | uniq -c \
             | awk '{print $2" "$1}' \
             | diff - tests/small_expected.txt
+
+  build:
+    name: Build and test C++
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Configure
+        run: cmake -S . -B build
+      - name: Build
+        run: cmake --build build
+      - name: Test
+        run: ctest --test-dir build --output-on-failure

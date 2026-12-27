@@ -1,5 +1,6 @@
 # wordcount-four-ways
 
+[![CI](https://github.com/darisfilovic/wordcount-four-ways/actions/workflows/ci.yml/badge.svg)](https://github.com/darisfilovic/wordcount-four-ways/actions/workflows/ci.yml)
 Status: work in progress.
 
 Word frequency counting over one large text, implemented four ways and benchmarked:

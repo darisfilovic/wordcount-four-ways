@@ -3,3 +3,4 @@ data/
 build/
 *.o
 .ruff_cache/
+WORKLOG.md

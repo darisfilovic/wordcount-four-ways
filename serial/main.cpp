@@ -13,6 +13,8 @@
 #include <utility>       // std::pair
 #include <vector>        // std::vector, a resizable array
 
+#include "wordcount.hpp"
+
 // Short names for long types, so we do not repeat them.
 using Counts = std::unordered_map<std::string, std::uint64_t>; // word -> how many times
 using Clock = std::chrono::steady_clock;                       // a clock that never jumps back
@@ -57,13 +59,10 @@ static void count_words(const std::string &text, Counts &counts)
     // Visit every byte of the text. `unsigned char` keeps values between 0..255 (never negative)
     for (unsigned char c : text)
     {
-        if (c >= 'a' && c <= 'z')
+        if (is_letter(c))
         {
-            word += static_cast<char>(c); // lowercase letter: add it to the word
-        }
-        else if (c >= 'A' && c <= 'Z')
-        {
-            word += static_cast<char>(c - 'A' + 'a'); // uppercase letter: convert, then add
+            // Add the letter in lowercase: bit 0x20 is the only difference between 'A' and 'a'
+            word += static_cast<char>(c | 0x20);
         }
         else if (!word.empty())
         {

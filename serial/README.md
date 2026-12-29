@@ -53,25 +53,25 @@ Median of 5 runs after one warm-up, Release build. Full report:
 
 | Phase | Median (s) | Share |
 | --- | ---: | ---: |
-| read | 0.020 | 3% |
-| count | 0.615 | 85% |
-| output (sort and print) | 0.091 | 12% |
+| read | 0.017 | 2% |
+| count | 0.607 | 85% |
+| output (sort and print) | 0.090 | 13% |
 
 ```mermaid
 pie title Where the time goes
-    "count" : 0.615
-    "output" : 0.091
-    "read" : 0.020
+    "count" : 0.607
+    "output" : 0.090
+    "read" : 0.017
 ```
 
 ## What this means for parallelization
 
-Counting dominates, so it is the first thing to parallelize. If only counting gets faster on N threads, Amdahl's law gives the best possible speedup, with serial fraction s = 0.153:
+Counting dominates, so it is the first thing to parallelize. If only counting gets faster on N threads, Amdahl's law gives the best possible speedup, with serial fraction s = 0.150:
 
 `speedup(N) = 1 / (s + (1 - s) / N)`
 
 | Threads | 1 | 2 | 4 | 8 | 16 | unlimited |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Upper bound | 1.0 | 1.7 | 2.7 | 3.9 | 4.9 | 6.5 |
+| Upper bound | 1.0 | 1.7 | 2.8 | 3.9 | 4.9 | 6.7 |
 
 These are theoretical bounds, not measurements. Step 2 compares them with OpenMP.

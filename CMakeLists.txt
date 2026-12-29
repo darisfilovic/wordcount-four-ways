@@ -26,3 +26,32 @@ add_test(
     -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_test.cmake
 )
 
+# Find the compiler's OpenMP support. REQUIRED = stop with an error if there is none.
+find_package(OpenMP REQUIRED)
+
+# Build the program `wordcount_openmp` from this source file.
+add_executable(wordcount_openmp openmp/main.cpp)
+
+# Where to search for our header wordcount.hpp (same as -Icommon).
+target_include_directories(wordcount_openmp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/common)
+
+# Ask the compiler for more warnings.
+target_compile_options(wordcount_openmp PRIVATE -Wall -Wextra -Wpedantic)
+
+# Turn on OpenMP for this program (same as -fopenmp).
+target_link_libraries(wordcount_openmp PRIVATE OpenMP::OpenMP_CXX)
+
+# Run the same small test with 1, 2, 3 and 8 threads.
+# 3 is there on purpose: the text does not divide evenly into 3 parts.
+foreach(threads 1 2 3 8)
+  add_test(
+    NAME openmp_small_${threads}
+    COMMAND ${CMAKE_COMMAND}
+      -DPROGRAM=$<TARGET_FILE:wordcount_openmp>
+      -DINPUT=${CMAKE_CURRENT_SOURCE_DIR}/tests/small.txt
+      -DEXPECTED=${CMAKE_CURRENT_SOURCE_DIR}/tests/small_expected.txt
+      -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/run_test.cmake
+  )
+  # Set the environment variable only for this test.
+  set_tests_properties(openmp_small_${threads} PROPERTIES ENVIRONMENT OMP_NUM_THREADS=${threads})
+endforeach()

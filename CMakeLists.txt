@@ -12,6 +12,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 add_executable(wordcount_serial serial/main.cpp)
+target_include_directories(wordcount_serial PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/common)
 target_compile_options(wordcount_serial PRIVATE -Wall -Wextra -Wpedantic)
 
 enable_testing()
